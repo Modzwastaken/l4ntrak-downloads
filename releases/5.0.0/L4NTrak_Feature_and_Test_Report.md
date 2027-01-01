@@ -36,6 +36,14 @@ Hybrid rule: generated raster scenes fill only the largest illustration slots. V
 
 Today, Garage, Vehicle overview (dashboard), Workshop chat (Trak), Maps and guidance, Live hub and music, Friends and chat, Photos and evidence, Records and tables, Settings, Trak ODA, Software update feed content, Setup and guided tour, Sign-in gate. The dark map style applies a graphite tile filter so maps match the theme.
 
+## Review fixes (final 5.0.0 build)
+
+- **Live hub music message:** when system music control is not available, the app now says "Music control is not available on this system. Use the controls in your music app, or play local files from L4NTrak." Module names, exception text and stack traces no longer reach the page.
+- **Sidebar navigation:** the nav list scrolls inside the sidebar with bottom padding, the status bar has an opaque backing, and the active page link scrolls into view. Every item, including Software updates, is fully reachable at 1440 x 900 and smaller heights. Software updates now opens its own page and stays there: the automatic release check runs its handler directly instead of a synthetic button click that sent the view back to Today.
+- **Setup AI step:** the sidebar project card shows "Your garage" when no vehicle profile exists yet, step changes scroll back to the top and headings clear the sticky top bar (scroll padding 100 px), and the AI step uses the Trak avatar illustration instead of the cropped chat scene.
+- **Friends empty state:** the illustration and the "Add a friend or join a group..." copy are one aligned block. The separate chat paragraph is removed and the grid collapses to one column while empty.
+- **Phone top bar:** the project name wraps up to two lines (or fits one line when space allows) with no ellipsis, the star and transfer shortcuts are hidden on narrow screens, and the + Add button stays whole and inside the bar at 390 px.
+
 ## Trak assistant
 
 - System prompts in `static/ai-engine.js` and `services.py` (Freebuff `ai_chat`) add a tone by guidance mode:
@@ -63,16 +71,26 @@ Today, Garage, Vehicle overview (dashboard), Workshop chat (Trak), Maps and guid
 | Touch targets on touch screens | >= 48 px | coarse-pointer rule for buttons, icon buttons and nav links |
 | Reduced motion | honoured | OS media query and in-app class |
 
+## Security review
+
+- **No new network calls.** The visual layer (`art.js`, `overhaul.js`, `v6.css`) has no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` or `sendBeacon`, and no remote URLs. The six WebP pictures load from the local app folder. A browser request log on the built DEB across desktop Today, Live hub, Friends, Settings, Software updates and phone Today, Workshop chat, Garage, Photos (197 requests) showed only same-origin requests; the fresh Setup AI step also loaded from the built DEB tree with no page errors. `img-src 'self'` in the CSP covers the local images; no CSP change was needed.
+- **Headers unchanged.** Live response from the app: `Content-Security-Policy: default-src 'self'; img-src 'self' blob: data: http://<local map tile host>; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`. The header code in `garage.py` was not changed in 5.0.0.
+- **`GITHUB_TOKEN` is not in the repo or any bundle.** A scan of the downloads repo, app source, tests, the Windows ZIP contents and the DEB contents (1,047 files) plus the git history for the token value and real credential shapes returned zero hits; the only literal pattern names sit in this report's own warning text. The release workflow uses the built-in `github.token` inside GitHub Actions only. The account token stays in the project secrets store.
+- **Logs contain no secrets or personal data.** The server log and test logs were scanned for the token value, test passwords, `Bearer` values and email-like strings: zero hits. The log holds local start lines and harmless client-disconnect notices. The music error no longer logs or shows exception text. L4NTrak does not log API keys, account identities, file contents or locations.
+- **No new third-party code.** No new libraries, frameworks or CDNs; fonts and artwork stay in the local `static/` folder.
+
 ## Tests and verification
 
 Automated checks:
 
-- `node tests/check_ui.mjs`: **14 checks passed** (scene set, empty-state copy, hybrid raster layer over vector fallback, bundled WebP headers and sizes, vector-only scenes stay SVG, theme CSS rules, five avatar states, icon stroke weight, design tokens, bundled fonts, no external links, prompt guard rules and tones, visual layer has no network calls).
+- `node tests/check_ui.mjs`: **18 checks passed** (scene set, empty-state copy, hybrid raster layer over vector fallback, bundled WebP headers and sizes, vector-only scenes stay SVG, theme CSS rules, five avatar states, icon stroke weight, design tokens, bundled fonts, no external links, prompt guard rules and tones, visual layer has no network calls, friendly music error copy, review-fix CSS, Setup AI avatar and project label fallback, Software updates direct check call).
 - `node --check` on every changed JS file: pass.
 - `python3 -m py_compile` and `compileall` on the app: pass.
 - Earlier Freebuff checks with a local mock server and the real endpoint: streaming chat, plain reply with retry, key error mapping, 0600 file mode, catalog of 280 models: pass.
 - Package checks: ZIP integrity (`unzip -t`), DEB control and contents (`dpkg-deb -I`), no `__pycache__`, new WebP files present in both installers, `VERSION` 5.0.0.
 - Built-artifact browser check: the DEB and the ZIP were each extracted and booted on a local port. From the extracted DEB, raster files returned HTTP 200 and rendered (`object-fit: cover`, phone width picked `night-road-hero-800.webp`, photos empty state picked `photos-empty-480.webp`); desktop and phone screenshots were taken from that built tree. No page errors.
+- Review-fix checks in the browser: Live hub shows the friendly music message with no module name; all 39 sidebar links scroll fully above the status bar and Software updates opens its own page with the active link visible above the status bar; Friends shows one 720 px empty block; the fresh Setup AI step shows "Your garage", scrolls to top on step change (scrollY 0), clears the top bar (heading top 155 px, bar bottom 76 px) and shows the Trak avatar; at 390 px the top bar shows the full project name "Lancer O-Z Rally" on one line and + Add stays inside the bar.
+- Affected screenshots were retaken from the final extracted DEB: Live hub, Friends, Settings, Setup AI step and all four phone views; the full set stays 24 screenshots.
 - Release feed check: `packaging/verify_release.py` assembled the Windows ZIP and Linux DEB from the `.part` files and matched every size and SHA-256.
 - Publish check: the Actions run "Publish verified L4NTrak release" finished with success, refreshed the release assets and notes, and its anonymous download step matched every asset byte for byte. Release `v5.0.0` is the latest release.
 
@@ -95,3 +113,4 @@ To finish Android 5.0.0 later, add the keystore file and its password as project
 - The Windows runtime was not launched on a Windows machine here; the ZIP was extracted and its bundled app code was booted with the system Python.
 - Phone screenshots use a 390 × 844 viewport in the portable browser; real Android WebView behaviour was not tested.
 - APK installation on a real Android device was not tested because the Android build is blocked by the missing signing key.
+- Android 5.0.0 stays blocked on the signing keystore and its password (alias `lancer-project`, certificate `CN=L4NC3R Project personal release`); they are not in the repo, the project folder or the saved secrets. Android 4.0.0 remains the latest mobile build.
