@@ -1,50 +1,50 @@
 {
   "schema": 1,
   "version": "5.0.0",
-  "published_at": "2027-01-01T22:10:00+00:00",
-  "notes": "L4NTrak 5.0.0 \"Night Run\" is a full visual overhaul for Windows x64 and Linux Mint/Debian. New graphite-and-amber cockpit look with bundled Inter, Space Grotesk and Saira Condensed fonts. Original offline vector artwork: night-road hero, garage bay, illustrated empty states, a Trak avatar with five states, a custom icon set and a dark map style. New Freebuff cloud AI host: connect your own Freebuff Developer API key in Workshop chat or Setup, pick from about 280 models and get streaming replies. New shared speech engine with Listen buttons, a Voice & delivery dialog and interface sounds with a volume control. Trak adapts its tone to Normal, Rally and Race guidance modes and keeps all guard rules. Live project context shows as compact chips and the per-page help is a quiet About this page pill. Install over the existing app to keep your data. No Android APK is included in 5.0.0; Android 4.0.0 remains the newest mobile build.",
+  "published_at": "2027-01-01T22:52:24+00:00",
+  "notes": "L4NTrak 5.0.0 \"Night Run\" is a full visual overhaul for Windows x64 and Linux Mint/Debian. New graphite-and-amber cockpit look with bundled Inter, Space Grotesk and Saira Condensed fonts. Hybrid original artwork, bundled offline: painted Night Run scenes for the night-road hero, the garage bay and the photos empty state, layered over original vector scenes; vector icons, a Trak avatar with five states, frames and the other empty-state scenes stay sharp at any size. New Freebuff cloud AI host: connect your own Freebuff Developer API key in Workshop chat or Setup, pick from about 280 models and get streaming replies. New shared speech engine with Listen buttons, a Voice & delivery dialog and interface sounds with a volume control. Trak adapts its tone to Normal, Rally and Race guidance modes and keeps all guard rules. Live project context shows as compact chips and the per-page help is a quiet About this page pill. Install over the existing app to keep your data. No Android APK is included in 5.0.0 because the private signing key is not available; Android 4.0.0 remains the newest mobile build.",
   "assets": {
     "windows": {
       "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip",
-      "size": 18428501,
-      "sha256": "2ba99cca5c973e735005d6121a0d0e02d835b42bd78be3e7b68496509d159ca2",
+      "size": 18484736,
+      "sha256": "3c9d7d92a35d8f08f37919517dc3b9b68f8c5b051f51248875cd2f9c94a4a5b6",
       "parts": [
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip.part-000",
           "size": 4194304,
-          "sha256": "dc3b66bf54c64ab5c8717ce48efbef9043ec513121381f79f3145b504504e8e2"
+          "sha256": "ed35d9fd9f3fbfee496cc955e0f889e33ccbdc8b0e661770583a8811b7aba5e5"
         },
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip.part-001",
           "size": 4194304,
-          "sha256": "9938ed44b9d6f7a3be21f5218eb10af9338b4631dd67f888e7d71d6de2ae0f94"
+          "sha256": "894501c6d337e02e30d58b8cca6228ec6c7944329e8bd81d539a225370958d40"
         },
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip.part-002",
           "size": 4194304,
-          "sha256": "3c549c0241e89ca45a054d69357e799e9982e62e0204b920995a7481ee5235f8"
+          "sha256": "a8a419b52b0beb43b51d43d89795c65e8680e9a8e2303c8a96a743efda5a73fe"
         },
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip.part-003",
           "size": 4194304,
-          "sha256": "9b4ae8f5ef6995cf3ba33d34198b93f92e1207c1d14c6c16b0c6c77504c689ab"
+          "sha256": "80ae9da7c86359f943c5e24f02f1eb542edcbfa09476e0509e30d371445fd57a"
         },
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_Windows_x64.zip.part-004",
-          "size": 1651285,
-          "sha256": "2655b1114069784558780df24644e90e84ce976d40acb6a028e4b9a9aac56674"
+          "size": 1707520,
+          "sha256": "97de0923b8202d75b384434888929934370402d16f82f7ed441ec9ade8aa5c9c"
         }
       ]
     },
     "linux": {
       "path": "releases/5.0.0/L4NTrak_5.0.0_all.deb",
-      "size": 2705506,
-      "sha256": "4b95d672b734fa6cbc6d4dc1661a23e8358d6625107ff0ca1b02ee5ed208c0e3",
+      "size": 2760998,
+      "sha256": "19082c15569de3d2e9afa7337551be2df23a156efbff16b93ccfd21a4e5956f9",
       "parts": [
         {
           "path": "releases/5.0.0/L4NTrak_5.0.0_all.deb.part-000",
-          "size": 2705506,
-          "sha256": "4b95d672b734fa6cbc6d4dc1661a23e8358d6625107ff0ca1b02ee5ed208c0e3"
+          "size": 2760998,
+          "sha256": "19082c15569de3d2e9afa7337551be2df23a156efbff16b93ccfd21a4e5956f9"
         }
       ]
     }

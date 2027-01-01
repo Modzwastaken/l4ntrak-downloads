@@ -14,7 +14,7 @@ Version 5.0.0 is a desktop release for **Windows x64** and **Linux Mint/Debian**
 | `SHA256SUMS.txt` | Checksums for every release file |
 | `L4NTrak_Quick_Start.md` | This guide |
 | `L4NTrak_Feature_and_Test_Report.md` | What changed and what was checked |
-| `screenshots/` | 5.0.0 screens at desktop and phone sizes, light and dark |
+| `screenshots/` | 5.0.0 screens at desktop and phone sizes, dark, light, AMOLED and high contrast |
 
 ## Install or upgrade
 
@@ -53,7 +53,7 @@ The key is stored only on this computer in `freebuff.json` with owner-only permi
 ## New look in 5.0.0
 
 - **Night Run** identity: graphite cockpit surfaces, one warm amber accent, soft glass panels, subtle grain and a separately designed light theme. Bundled Inter, Space Grotesk and Saira Condensed fonts work offline.
-- Original vector artwork: a night-road hero, a garage bay for vehicle cards, illustrations for empty lists, a Trak avatar with idle, listening, thinking, speaking and muted states, a custom icon set and a dark map style.
+- Hybrid artwork, bundled offline: painted Night Run scenes for the night-road hero, the garage bay and the photos empty state, layered over original vector scenes. Vector icons, the Trak avatar with idle, listening, thinking, speaking and muted states, frames and the other empty-state scenes stay sharp at any size. A dark map style matches the theme.
 - **About this page** is a small pill on each page. Live project context in Workshop chat is a row of compact chips.
 
 ## Updates and checksums
