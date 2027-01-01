@@ -7,6 +7,9 @@ from pathlib import Path
 import re
 import shutil
 
+PLATFORM_LABELS = {'android': 'Android', 'linux': 'Linux Mint/Debian', 'windows': 'Windows x64'}
+REQUIRED_DOCS = ('L4NTrak_Feature_and_Test_Report.md', 'L4NTrak_Quick_Start.md')
+
 
 def prepare(root, output):
     manifest = json.loads((root / 'releases/latest.json').read_text())
@@ -15,6 +18,12 @@ def prepare(root, output):
         raise ValueError('Invalid release version')
     if (root / 'VERSION').read_text().strip() != version:
         raise ValueError('Source version and update feed disagree')
+    assets = manifest.get('assets')
+    if not isinstance(assets, dict) or not {'windows', 'linux'} <= set(assets):
+        raise ValueError('Desktop releases need windows and linux assets')
+    unknown = set(assets) - set(PLATFORM_LABELS)
+    if unknown:
+        raise ValueError('Unknown platform in manifest: ' + ', '.join(sorted(unknown)))
     release_dir = root / 'releases' / version
     output.mkdir(parents=True, exist_ok=True)
 
@@ -25,7 +34,9 @@ def prepare(root, output):
         return candidate
 
     for platform in ('android', 'linux', 'windows'):
-        asset = manifest['assets'][platform]
+        if platform not in assets:
+            continue
+        asset = assets[platform]
         target = output / Path(asset['path']).name
         with target.open('wb') as stream:
             if asset.get('parts'):
@@ -39,20 +50,32 @@ def prepare(root, output):
         data = target.read_bytes()
         if len(data) != asset['size'] or hashlib.sha256(data).hexdigest() != asset['sha256']:
             raise ValueError('Assembled installer failed verification')
-    for name in ('L4NTrak_Feature_and_Test_Report.md', 'L4NTrak_Quick_Start.md'):
+    for name in REQUIRED_DOCS:
         shutil.copyfile(release_dir / name, output / name)
+    screenshots = release_dir / 'screenshots'
+    if screenshots.is_dir():
+        target_dir = output / 'screenshots'
+        if target_dir.exists():
+            shutil.rmtree(target_dir)
+        shutil.copytree(screenshots, target_dir)
     shutil.copyfile(root / 'releases/latest.json', output / f'L4NTrak_{version}_Update_Manifest.json')
-    assets = sorted(output.iterdir())
+    files = sorted(path for path in output.iterdir() if path.is_file())
     (output / 'SHA256SUMS.txt').write_text(''.join(
-        f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in assets
-        if path.is_file() and path.name not in ('SHA256SUMS.txt', 'release-notes.md')
+        f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.name}\n' for path in files
+        if path.name not in ('SHA256SUMS.txt', 'release-notes.md')
     ))
+    present = [p for p in ('android', 'windows', 'linux') if p in assets]
+    platforms = [PLATFORM_LABELS[p] for p in present]
+    included = ['update manifest', 'SHA-256 checksums', 'quick start', 'feature and test report', 'screenshots']
+    tail = ('' if 'android' in assets else
+            ' Android 5.0.0 was not built for this release; Android 4.0.0 remains the newest Android build.')
     (output / 'release-notes.md').write_text(
-        f'L4NTrak {version} for Android, Windows x64 and Linux Mint/Debian. Install over the existing app to retain its data.\n\n'
+        f'L4NTrak {version} for {", ".join(platforms)}. Install over the existing app to retain its data.\n\n'
         + manifest['notes'] + '\n\n'
-        + 'Includes the APK, Windows ZIP, DEB, update manifest, SHA-256 checksums, quick start and feature/test report. '
-        + 'Source and downloads retain this repository\'s public visibility. '
-        + 'Physical GPS, phone radio, microphone/voice quality and local AI inference still require device checks.\n'
+        + 'Includes ' + ', '.join(included) + '. '
+        + "Source and downloads retain this repository's public visibility. "
+        + 'Physical GPS, phone radio, microphone/voice quality and local AI inference still require device checks.'
+        + tail + '\n'
     )
     return version
 

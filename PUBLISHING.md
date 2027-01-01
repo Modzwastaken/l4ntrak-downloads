@@ -1,12 +1,16 @@
 # Owner publication step
 
-Create the public repository Modzwastaken/l4ntrak-downloads with default branch main.
-Commit this prepared directory to that repository. Retain releases/latest.json and
-all listed .part files; the app verifies every part and the complete installer.
-The full APK and DEB are also included for direct downloads from GitHub.
-The included workflow verifies every segment, assembles the installers, and publishes
-a GitHub Release after a main-branch feed commit. Check the Actions result and Release. Verify releases/latest.json and an installer in a
-signed-out browser before announcing availability.
+The public repository Modzwastaken/l4ntrak-downloads uses default branch main.
+`releases/latest.json` and every listed `.part` file are the update feed; the app verifies each part and
+the full installer checksum. Release folders also keep the quick start, feature/test report and
+screenshots for direct reading.
 
-Only the owner publishing the app needs GitHub sign-in. People using L4NTrak do not.
-This folder is a prepared publication payload; preparing it does not publish it.
+The workflow in `.github/workflows/publish-release.yml` runs when `releases/latest.json` (or the
+workflow or verifier) changes on main, or by manual dispatch. It verifies and assembles every platform
+present in the feed (Windows and Linux are required; Android is optional), builds SHA-256 checksums and
+release notes, publishes the GitHub Release for the tag `v<version>`, then downloads each asset signed
+out and compares it byte for byte.
+
+Release 5.0.0 is desktop only: the feed has `windows` and `linux` assets and no `android` asset.
+Android 4.0.0 stays on its own tag. Only the owner publishing the app needs GitHub sign-in; people using
+L4NTrak do not.
