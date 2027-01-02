@@ -11,6 +11,6 @@ present in the feed (Windows and Linux are required; Android is optional), build
 release notes, publishes the GitHub Release for the tag `v<version>`, then downloads each asset signed
 out and compares it byte for byte.
 
-Release 5.0.0 is desktop only: the feed has `windows` and `linux` assets and no `android` asset.
+Release 5.1.0 is desktop only: the feed has `windows` and `linux` assets and no `android` asset.
 Android 4.0.0 stays on its own tag. Only the owner publishing the app needs GitHub sign-in; people using
 L4NTrak do not.
