@@ -1,167 +1,167 @@
 {
   "schema": 1,
-  "version": "5.1.2",
-  "published_at": "2027-01-02T02:51:26+00:00",
-  "notes": "L4NTrak 5.1.2 \"Night Run\" is a short polish round on 5.1.1 for Windows x64, Linux Mint/Debian and Android. Every feature, route, data structure, theme, offline asset, security header and test stays. No \"Unknown\" is shown as data: missing values read \"Not recorded\". Project overview shows Build spending as \"$0 recorded\" or \"Not recorded\", and Monthly build savings as \"Not set\" with a small Set a target link. The Garage vehicle card reads \"No work logged\" and \"No jobs validated yet\" when there are no jobs; the validated fraction shows only when jobs exist. Settings accent color is a small swatch beside the five color dots, with the active dot outlined. The phone Today hero is reframed so the whole car sits inside the card with margin at 390 px and the buttons sit on a calm dark part of the art. The sidebar nav fades at the top as well as the bottom, so no group label sits half cut. Kept from 5.1.1: vector Garage art and empty bay with no raster car, whole hero car inside the card in every theme, plain Recent changes labels with merged edits, real Garage receipt count, App health in Settings, clean Parts inventory empty state, sidebar bottom fade, phone chat clearance and the two-line Live hub Connection card. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Android 5.1.2 APK is included, signed with a new release key (alias lancer-release; certificate SHA-256 BA:28:B3:34:53:BC:1F:65:D1:69:A1:2C:CF:3F:CE:33:BA:1E:AC:09:22:DB:49:A4:C4:CA:CD:28:3D:E9:B8:F0). Android 4.0.0 installs cannot update in place: uninstall the old L4NTrak app first. The uninstall removes local data on the phone (projects, photos, receipts, local accounts and settings), so export a backup first if you need it. Then install the 5.1.2 APK fresh. Android permissions are unchanged from 4.0.0 (Internet, location, microphone, Bluetooth and install-packages for existing features). Install the Windows and Linux packages over the existing app to keep your data.",
+  "version": "5.1.3",
+  "published_at": "2027-01-02T06:10:29+00:00",
+  "notes": "L4NTrak 5.1.3 \"Night Run\" fixes the Android setup blocker and the remaining phone layout issue for Windows x64, Linux Mint/Debian and Android. A migration now repairs legacy vehicle specification rows that store a number as text. It strips thousands separators and spaces when the rest is numeric (for example \"204,873\" becomes 204873). If the text is not numeric, the text is kept and the value type changes to text. Empty values stay blank. Vehicle names, notes and all other records are kept, so the setup wizard completes. Record validation errors now name the section and the field, for example \"Current build \u00b7 Odometer: Value must be a number.\" The Android model and Python backend use the same wording. The phone Assistant overflow is fixed: the sidebar is one column at 800 px and below, and its buttons wrap, so the page width equals the screen width at 390 px. Every feature, route, theme, offline asset, security header and test from 5.1.2 stays. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Android 5.1.3 APK is included (versionCode 513), signed with the same lancer-release key as 5.1.2 (alias lancer-release; certificate SHA-256 BA:28:B3:34:53:BC:1F:65:D1:69:A1:2C:CF:3F:CE:33:BA:1E:AC:09:22:DB:49:A4:C4:CA:CD:28:3D:E9:B8:F0). Android 5.1.2 updates in place. Android 4.0.0 installs cannot update in place: uninstall the old L4NTrak app first. The uninstall removes local data on the phone (projects, photos, receipts, local accounts and settings), so export a backup first if you need it. Then install the 5.1.3 APK fresh. Android permissions are unchanged from 4.0.0 (Internet, location, microphone, Bluetooth and install-packages for existing features). Install the Windows and Linux packages over the existing app to keep your data.",
   "assets": {
     "windows": {
-      "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip",
-      "size": 18493973,
-      "sha256": "12c9981ebcdccfaafe81bb1901ea483cc039ce8beda71c33f21459a5274b2317",
+      "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip",
+      "size": 18496295,
+      "sha256": "76d5f911ba519c9598c3e691bb7595dae6c9b4dbe1e6083441b5c7be2bd4c20f",
       "parts": [
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip.part-000",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip.part-000",
           "size": 4194304,
-          "sha256": "917d0fbe4c6889b0e56f88c69f3b38818e0aaa8f6d4392bf64a0f553c4e46ae9"
+          "sha256": "b2262b0c3c47a53ed55be1a18929367883b3d807d479d581bb98b8d08c294da5"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip.part-001",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip.part-001",
           "size": 4194304,
-          "sha256": "755f76f4c1e363213c8a29f3f547a8b240b1122c878c25d39138a847de339d58"
+          "sha256": "def8d4bc7d6cf25898b969cffd1d9821904734c99af609ff051e017fc7c700c5"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip.part-002",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip.part-002",
           "size": 4194304,
-          "sha256": "fc9e63c4e5b5ce82fcf698385606594d53c474205259fcf7e93974a08226fe2d"
+          "sha256": "37aec6106178b0f03a234614c24bcb01f97397f60a7c44a069de0661193003ae"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip.part-003",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip.part-003",
           "size": 4194304,
-          "sha256": "0d979eb1dc36b03554d238c92eca13280e89b78f0c9e9086fac1710be7d77d7e"
+          "sha256": "dcf46c933e7af0d936cb785a49f06f9babe58b0bd392255331c0b9cff8823205"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip.part-004",
-          "size": 1716757,
-          "sha256": "76f6d487fd68c85aec55fa3ec430f3f1073d9b8356510945fae6b5da39cbef8e"
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Windows_x64.zip.part-004",
+          "size": 1719079,
+          "sha256": "19610c0a10968e18390ad9c2a9903990b4f32891885293762df306c96233f3e3"
         }
       ]
     },
     "linux": {
-      "path": "releases/5.1.2/L4NTrak_5.1.2_all.deb",
-      "size": 2766922,
-      "sha256": "e4cb2e4bf23d06da752393fa668355d91c50dab1e0da05e3f9dd06339b37a7f5",
+      "path": "releases/5.1.3/L4NTrak_5.1.3_all.deb",
+      "size": 2769238,
+      "sha256": "5ecc0c8aede31908e619ee709bcfc6ff78b584a2b3e89b6e5ee1cbaf13ac5553",
       "parts": [
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_all.deb.part-000",
-          "size": 2766922,
-          "sha256": "e4cb2e4bf23d06da752393fa668355d91c50dab1e0da05e3f9dd06339b37a7f5"
+          "path": "releases/5.1.3/L4NTrak_5.1.3_all.deb.part-000",
+          "size": 2769238,
+          "sha256": "5ecc0c8aede31908e619ee709bcfc6ff78b584a2b3e89b6e5ee1cbaf13ac5553"
         }
       ]
     },
     "android": {
-      "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk",
+      "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk",
       "size": 89927990,
-      "sha256": "b1fe4e8370013647c9e84be5c3acc8cafede44519b8d6f44f71e8e2eeab4a740",
+      "sha256": "52ce3db6c8209b93b7b6ca74998f8f38dccd1b1192419606bbeaf9fcfe4aca6a",
       "parts": [
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-000",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-000",
           "size": 4194304,
-          "sha256": "e28f30f68bc89d00cc0305926638129787913a55e16ae1e509d036694f7daeaf"
+          "sha256": "7209b729003515b2e20901ac218e3d197135d5facb566582efcd708f99d13ece"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-001",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-001",
           "size": 4194304,
-          "sha256": "541b9025d4b654a2d4f34286c8c7c630887b8ab37620ac0edb2c4d544c52a1b6"
+          "sha256": "b48b8bb7fb7257b21e7210e21af9861a5d65d6b69ecb8d4fd4cad80ca38163f7"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-002",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-002",
           "size": 4194304,
-          "sha256": "5b5512d0433b582aeca862c1b3d4a369720d8ae0f60549d5c6e370e8b143520e"
+          "sha256": "a2f1ab67d5531e8c2d1a10acfb077e4189567e2761d1b8bdbfddd7c23e27d33f"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-003",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-003",
           "size": 4194304,
-          "sha256": "27a4a6bec36808ce8126ab2471885130629d9418661bd705ceaab803f91de8fd"
+          "sha256": "49c7876e90c7ecbff1abbb4c3a1f644db893c6b5210bd037f9aab69a9fb59046"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-004",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-004",
           "size": 4194304,
           "sha256": "ae8fabb4bc482109579d6f26d3b9f1738d0985a1af78191be1d9c08df602243c"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-005",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-005",
           "size": 4194304,
           "sha256": "e6b0fd97524fd18e94284303d058aaa2052da6c1a580fb1fe9057f1cb107d899"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-006",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-006",
           "size": 4194304,
-          "sha256": "beb7dcab86f51d0b332a4575f7356bea6ba0f01e89a9003821ed18f3380fee0e"
+          "sha256": "3ba3f61adb9640b4ee78ecc6af4a44f1c0f2a69150daa4aa06bf25501c405dc4"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-007",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-007",
           "size": 4194304,
           "sha256": "2317e658a14ebc394700d9cc8cff79b24c2f3899656eea24f89cccca1bfcc1bb"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-008",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-008",
           "size": 4194304,
-          "sha256": "0dadbb5a727adcda4e9fa3513b5f5e8bbd0b0be6f85a54288ea343e9cd983a13"
+          "sha256": "cace187dd877be10833ca1876028955772fcdc842db476d18bc7c864dbe19803"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-009",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-009",
           "size": 4194304,
-          "sha256": "c29348d9e313be264d3381ccc3aad0187bc638e996830c23a86a9da0c20220a7"
+          "sha256": "5daaabe06cb30671c401df521009b4ec9842b3ce956764a0a67ac958603e78f2"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-010",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-010",
           "size": 4194304,
           "sha256": "ad9def3c16b21553b45f569dd060745144074df50960dd93259e8da5c1ce7443"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-011",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-011",
           "size": 4194304,
           "sha256": "976ab3c209eb18f39298561d1e5a674d7e40e0e793f4bc0844e27a829db9df37"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-012",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-012",
           "size": 4194304,
           "sha256": "efb9f2225063ced8dfb915b1e93769b69ad20cc55d282f9fecc592c958b86b6f"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-013",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-013",
           "size": 4194304,
           "sha256": "2acf6c54923e0e56915a579b769bf12af213fdf62d2b09c234b7a0e1955a1166"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-014",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-014",
           "size": 4194304,
           "sha256": "cfc2fa9248ac0e9f99c2ca9caae519d8fe3adcfcecd8ba3424b4ca5482c48205"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-015",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-015",
           "size": 4194304,
           "sha256": "3ea4679c9ee888720a495e39bd04dfe56d1afbdb3f43cc317d34380967c37d46"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-016",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-016",
           "size": 4194304,
           "sha256": "cd2add970a0ed11b112b84935d78e817a3b322752781a83dab7bc6732bb30ec6"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-017",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-017",
           "size": 4194304,
           "sha256": "3b132aa3a05dce136e9f43679617076e9830617c070bf11234a8c7413c3ffd23"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-018",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-018",
           "size": 4194304,
           "sha256": "677c5806508d8d8b322a06a41df15b89e31e4357878464077bcae93a295eeff0"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-019",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-019",
           "size": 4194304,
           "sha256": "609b1a6c06d381ccf14fa71f5f3da6b1d72b58010b5fce671d9f00e24e25c953"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-020",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-020",
           "size": 4194304,
           "sha256": "3c85ac7dfa4789d729f659736f0ceb055ac56e6b8a3a0c66cd56ddfb470d4376"
         },
         {
-          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-021",
+          "path": "releases/5.1.3/L4NTrak_5.1.3_Android.apk.part-021",
           "size": 1847606,
-          "sha256": "e69048ff1daf435f111abe90afa1fa6a0ce545d2a8d00e90d4cad879ea5a9b24"
+          "sha256": "4c81c50153bf07b5b76c521b2abccec883abf1caf8a5a6900e15be74e27bef6d"
         }
       ]
     }

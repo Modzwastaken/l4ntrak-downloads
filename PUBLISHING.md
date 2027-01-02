@@ -11,7 +11,8 @@ present in the feed (Windows and Linux are required; Android is optional), build
 release notes, publishes the GitHub Release for the tag `v<version>`, then downloads each asset signed
 out and compares it byte for byte.
 
-Release 5.1.2 has `windows`, `linux` and `android` assets. The Android APK is signed with the new
-`lancer-release` key; the keystore and password stay outside both Git repositories and all release
-artifacts. Android 4.0.0 stays on its own tag and cannot update in place. Only the owner publishing the
-app needs GitHub sign-in; people using L4NTrak do not.
+Release 5.1.3 has `windows`, `linux` and `android` assets. The Android APK is signed with the same
+`lancer-release` key as 5.1.2; the keystore and password stay outside both Git repositories and all release
+artifacts. Android 5.1.2 updates in place to 5.1.3. Android 4.0.0 stays on its own tag and cannot update
+in place; its users must uninstall the old app (this removes local phone data) and install 5.1.3 fresh.
+Only the owner publishing the app needs GitHub sign-in; people using L4NTrak do not.
