@@ -11,6 +11,7 @@ present in the feed (Windows and Linux are required; Android is optional), build
 release notes, publishes the GitHub Release for the tag `v<version>`, then downloads each asset signed
 out and compares it byte for byte.
 
-Release 5.1.2 is desktop only: the feed has `windows` and `linux` assets and no `android` asset.
-Android 4.0.0 stays on its own tag. Only the owner publishing the app needs GitHub sign-in; people using
-L4NTrak do not.
+Release 5.1.2 has `windows`, `linux` and `android` assets. The Android APK is signed with the new
+`lancer-release` key; the keystore and password stay outside both Git repositories and all release
+artifacts. Android 4.0.0 stays on its own tag and cannot update in place. Only the owner publishing the
+app needs GitHub sign-in; people using L4NTrak do not.

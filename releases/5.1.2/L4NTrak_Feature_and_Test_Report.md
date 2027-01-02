@@ -1,12 +1,22 @@
 # L4NTrak 5.1.2 "Night Run" — Feature and Test Report
 
-Date: 2027-01-02. Build: 5.1.2. Platforms in this release: Windows x64, Linux Mint/Debian.
+Date: 2027-01-02. Build: 5.1.2. Platforms in this release: Windows x64, Linux Mint/Debian and Android 5.1.2.
 
 ## Summary
 
 5.1.2 is a short polish round on 5.1.1. It fixes the five items below and keeps all 5.1.1 and 5.1.0 work: every feature, route, data structure, theme (dark, light, AMOLED, high contrast), offline asset, security header and update-feed contract. No data migration is needed beyond the existing 5.x marker. Rollback to 5.1.1, 5.1.0 or 5.0.0 is safe.
 
-Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.1.2> by the repository's `publish-release.yml` workflow, which verifies the update feed, rebuilds both installers from the parts, uploads them, and compares anonymous downloads byte for byte.
+Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.1.2> by the repository's `publish-release.yml` workflow, which verifies the update feed, rebuilds all installers from the parts, uploads them, and compares anonymous downloads byte for byte.
+
+## Android 5.1.2 build (added to this release)
+
+- Built from the 5.1.2 source with JDK 17 (Temurin 17.0.21.1), Android SDK platform 35 and build-tools 35.0.0. The 4.0.0 Android project was brought up to 5.1.2 without feature changes: version `5.1.2` (`versionCode` 512), new WebView allowlist entries for the 5.1.2 scripts, stylesheets, fonts and WebP assets, WebP and WOFF2 MIME types, `L4NTrak/5.1.2` User-Agent strings, and `5.1.2` in the Android bridge/model version fields.
+- New release key: alias `lancer-release`, RSA 4096-bit, PKCS#12. Certificate DN `CN=L4NTrak Release, OU=Android, O=L4NTrak, C=US`. Certificate SHA-256 `BA:28:B3:34:53:BC:1F:65:D1:69:A1:2C:CF:3F:CE:33:BA:1E:AC:09:22:DB:49:A4:C4:CA:CD:28:3D:E9:B8:F0`. The old 4.0.0 certificate `c9377ff2284189dd57fff32638753c991a0d5c231dc85620150cab185247d411` is retired. The keystore and its password stay outside both Git repositories, all release assets, bundles and logs.
+- APK: `L4NTrak_5.1.2_Android.apk`, 89,927,990 bytes, SHA-256 `b1fe4e8370013647c9e84be5c3acc8cafede44519b8d6f44f71e8e2eeab4a740`. The public feed stores it in 22 parts of 4 MiB.
+- Signature and package checks: `apksigner verify --verbose --print-certs` reports one signer and APK Signature Scheme v2 and v3. The certificate SHA-256 matches the key. `zipalign -c -P 16 4` passes. `aapt2 dump badging` shows package `local.lancer.project`, versionCode `512`, versionName `5.1.2`, minSdk 26, targetSdk 35. `check_webview_package.py` confirms all 50 entry scripts exist in the APK and compiled dex. All 75 files under `assets/www` are byte-identical to `src/L4NTrak/app/static`. Ten native libraries are packaged (WireGuard, Vosk/JNA speech, Ollama and libc++). Zip integrity and entry checks pass.
+- Permissions: identical to Android 4.0.0. The APK declares `RECORD_AUDIO`, `INTERNET`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_MULTICAST_STATE`, `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `REQUEST_INSTALL_PACKAGES`, `BLUETOOTH` (maxSdk 30), `BLUETOOTH_CONNECT`, `BLUETOOTH_ADMIN` (maxSdk 30), `BLUETOOTH_SCAN` and `BLUETOOTH_ADVERTISE`. No permission was added or removed. There is no single "internal only" permission set; `android.permission.INTERNET` is present and is used by maps, cameras, update checks, cloud AI and device sync.
+- Upgrade warning: the signing certificate changed, so Android rejects an in-place update from 4.0.0. Users must uninstall the old app, which removes all local phone data (projects, photos, receipts, local accounts and settings), then install 5.1.2 fresh. `latest.json` notes, release notes, README and Quick Start state this clearly.
+- Android checks: Android bridge workflow (`tests/android_ui.mjs`, adapted for the 5.1.2 Maps options drawer) passes all functional steps at 390 × 844: persistence and restart, zero quote, chat, saved calculations, 3D/Aero and GLB export, map modes, wireless fleet import, backup adapter and retained roadmap. One layout issue remains: Assistant has a 7 px horizontal overflow at 390 px from the `#check-evidence` button (right edge 397 px). Phone widths pass for the other tested views. This overflow is in the shared 5.1.2 web CSS, not in the Android wrapper. A real-phone install was not possible in this workspace.
 
 ## What changed in 5.1.2
 
@@ -15,6 +25,7 @@ Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.
 3. **Settings accent color.** The full-width color bar is replaced by a compact swatch row: a small 30 × 26 px selected swatch beside the five 24 px color dots. The active dot gets a 2 px outline and `aria-pressed="true"`. Checked in dark and light theme.
 4. **Phone Today hero.** The scene is scaled to 0.80, moved 4% right and 7% up over a stronger lower scrim. At 390 × 844 the whole car sits inside the card with margin, and the Project overview and Build plan buttons sit on a calm dark part of the art.
 5. **Sidebar top edge.** `#nav` has 14 px top padding plus an 18 px top fade mask (and the existing bottom padding and fade). A scrolled nav (Garage, Settings, Parts inventory) fades the top row under the project card; no label sits half cut.
+6. **Android 5.1.2 APK.** The Android project is brought up to 5.1.2 and signed with the new `lancer-release` key. Android 4.0.0 cannot update in place; uninstall the old app (this removes phone data) and install fresh. Details are in the Android section above.
 
 ### Verification for 5.1.2
 
@@ -53,7 +64,7 @@ Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.
 
 ## What changed in 5.1.0 Every feature, route, data structure, theme (dark, light, AMOLED, high contrast), offline asset, security header and update-feed contract stays. No data migration is needed beyond the existing 5.x marker. Rollback to 5.0.0 is safe.
 
-Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.1.0> by the repository's `publish-release.yml` workflow, which verifies the update feed, rebuilds both installers from the parts, uploads them, and compares anonymous downloads byte for byte.
+Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.1.0> by the repository's `publish-release.yml` workflow, which verifies the update feed, rebuilds all installers from the parts, uploads them, and compares anonymous downloads byte for byte.
 
 ## What changed in 5.1.0
 
@@ -84,7 +95,7 @@ Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.
 - Security headers: `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Content-Security-Policy: default-src 'self'; img-src 'self' blob: data: http://127.0.0.1:<local tile port>; media-src 'self' blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`. The v5/v6 layers and `garage.py` were not changed.
 - Offline assets: all bundled fonts and WebP files stay on disk. `Art.raster` now maps only `garage`; the hero and photos empty state are vector. `v6.css` is unchanged except no edits at all; `v7.css` loads after it.
 - Themes: dark, light, AMOLED, high contrast kept; all 17 themed desktop screenshots and 4 phone screenshots retaken from the extracted DEB.
-- Android: still blocked. No APK is included in 5.1.0 because the signing keystore and both passwords are not available. Android 4.0.0 stays the latest mobile build.
+- Android in 5.1.0: no APK was included in that release because the signing keystore and both passwords were not available then. Android 4.0.0 stayed the latest mobile build until this 5.1.2 addendum.
 
 ## Verification (run on the final build)
 
@@ -108,5 +119,8 @@ Published at <https://github.com/Modzwastaken/l4ntrak-downloads/releases/tag/v5.
 
 ## Open items
 
-- Android 5.1.0 APK: needs the release keystore (alias `lancer-project`) and both passwords; unchanged.
+- Android 5.1.2 device checks: installing on a real Android phone, the uninstall/install flow from 4.0.0, runtime permission prompts and the in-app update path still need a physical device. No emulator was available here.
+- Phone Assistant width: the existing 5.1.2 web UI has a 7 px horizontal overflow at 390 px on Assistant (`#check-evidence` ends at 397 px). It is in the shared 5.1.2 CSS and is not fixed in this build.
+- Permission request check: the request asked to confirm "the only permission is still the internal one with no INTERNET permission". This is not true for 4.0.0 or 5.1.2: both declare 12 permissions including `android.permission.INTERNET`. Permissions were kept unchanged so existing features keep working.
+- Keystore backup: the new keystore and password are in the private workspace signing folder outside Git. Keep an offline private copy. If that copy is lost, future Android updates cannot keep the same signing key.
 - Windows, real-device GPS, Bluetooth and phone microphone checks still need physical hardware.

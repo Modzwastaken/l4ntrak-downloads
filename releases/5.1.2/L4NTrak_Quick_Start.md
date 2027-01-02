@@ -2,7 +2,7 @@
 
 L4NTrak is a local multi-vehicle garage app: vehicle records, build plans, receipts, budgets, evidence, maps with guidance, Workshop chat with AI, music controls and encrypted local-device sync.
 
-Version 5.1.2 is a desktop release for **Windows x64** and **Linux Mint/Debian**. There is no Android APK in this release. Android 4.0.0 stays available and remains the latest mobile build.
+Version 5.1.2 is available for **Windows x64**, **Linux Mint/Debian** and **Android**. The Android APK uses a **new signing key**. Android 4.0.0 installs **cannot update in place**: uninstall the old app, install the 5.1.2 APK fresh, and note that the uninstall removes local data on the phone.
 
 ## Files in this release
 
@@ -10,6 +10,7 @@ Version 5.1.2 is a desktop release for **Windows x64** and **Linux Mint/Debian**
 | --- | --- |
 | `L4NTrak_5.1.2_Windows_x64.zip` | Windows 10/11 x64 portable edition |
 | `L4NTrak_5.1.2_all.deb` | Linux Mint/Debian package (`lancer-garage`) |
+| `L4NTrak_5.1.2_Android.apk` | Android 8.0+ phone app (new key; fresh install required) |
 | `L4NTrak_5.1.2_Update_Manifest.json` | Public update feed copy with SHA-256 values |
 | `SHA256SUMS.txt` | Checksums for every release file |
 | `L4NTrak_Quick_Start.md` | This guide |
@@ -31,7 +32,21 @@ Version 5.1.2 is a desktop release for **Windows x64** and **Linux Mint/Debian**
 2. It upgrades `lancer-garage` and keeps your data. `espeak-ng` is included as a dependency for spoken answers.
 3. Start **L4NTrak** from the application menu.
 
-Install over the existing app to keep your data. Export an account ZIP or project backup before a major update.
+### Android 5.1.2 (fresh install required)
+
+> **Uninstall the old Android 4.0.0 app first.** Android 5.1.2 is signed with a new key (alias `lancer-release`). Android does not allow an in-place update when the signing certificate changes.
+>
+> **The uninstall removes local data on the phone:** projects, photos, receipts, local accounts and settings. Export a backup or sync your data first if you need it. Data on your PC is not touched.
+
+1. Export any phone-only data you need (Transfer & backup) before you start.
+2. Uninstall the old **L4NTrak 4.0.0** app from the phone. This removes its local data.
+3. Copy `L4NTrak_5.1.2_Android.apk` to the phone and open it. Allow install from this file source when asked.
+4. Open the app and set up or sign in with your account again. Import a backup, or pair and sync from your PC.
+5. New certificate SHA-256: `BA:28:B3:34:53:BC:1F:65:D1:69:A1:2C:CF:3F:CE:33:BA:1E:AC:09:22:DB:49:A4:C4:CA:CD:28:3D:E9:B8:F0`.
+
+The package ID stays `local.lancer.project`. Android 8.0 (API 26) or newer is required. On-device AI needs an ARM64 phone. Permissions are unchanged from 4.0.0: Internet, location, microphone, Bluetooth and install-packages are used by maps, cameras, voice, nearby sharing, sync and updates.
+
+Install the Windows and Linux packages over the existing app to keep your data. Export an account ZIP or project backup before a major update.
 
 ## Connect Freebuff cloud AI
 
@@ -50,17 +65,17 @@ The key is stored only on this computer in `freebuff.json` with owner-only permi
 - Linux uses `espeak-ng` (for example `en-us+f3` or `en-us+m3`). Windows and browser access use the voices of your browser.
 - To turn off sounds, uncheck **Interface sounds** or drag the volume to zero.
 
-## New look in 5.1.2
+## What is new in 5.1.2
 
 - **Night Run** identity: graphite cockpit surfaces, one warm amber accent, soft glass panels, subtle grain and a separately designed light theme. Bundled Inter, Space Grotesk and Saira Condensed fonts work offline.
-- Hybrid artwork, bundled offline: painted Night Run scenes for the night-road hero, the garage bay and the photos empty state, layered over original vector scenes. Vector icons, the Trak avatar with idle, listening, thinking, speaking and muted states, frames and the other empty-state scenes stay sharp at any size. A dark map style matches the theme.
-- **About this page** is a small pill on each page. Live project context in Workshop chat is a row of compact chips.
+- Vector artwork, bundled offline: the night-road hero, garage bay, empty bay, photos empty state and other scenes are original Night Run vector art. The old WebP files stay on disk only. Vector icons, the Trak avatar with idle, listening, thinking, speaking and muted states, frames and the other empty-state scenes stay sharp at any size. A dark map style matches the theme.
+- Plain page headings, a flat sidebar, full-width Maps, a compact Live hub, the vector Garage cards, plain Recent changes labels and the phone chat clearance from 5.1.0 and 5.1.1 stay in 5.1.2.
 
 ## Updates and checksums
 
 - The app checks `releases/latest.json` in this public repository and verifies every part and the full installer checksum before installing.
 - Compare a downloaded file with `SHA256SUMS.txt` if you want to check it yourself.
-- Android 4.0.0 devices are not offered 5.1.2 because this release has no Android package.
+- Android 5.1.2 is included. Android 4.0.0 devices are not offered an in-place update because the signing key changed; uninstall the old app (this removes phone data) and install 5.1.2 fresh.
 
 ## Limits
 

@@ -68,9 +68,15 @@ def prepare(root, output):
     platforms = [PLATFORM_LABELS[p] for p in present]
     included = ['update manifest', 'SHA-256 checksums', 'quick start', 'feature and test report', 'screenshots']
     tail = ('' if 'android' in assets else
-            ' Android 5.0.0 was not built for this release; Android 4.0.0 remains the newest Android build.')
+            ' Android was not built for this release; Android 4.0.0 remains the newest Android build.')
+    if 'android' in assets:
+        intro = (f'L4NTrak {version} for {", ".join(platforms)}. Android {version} uses a new signing key. '
+                 f'Android 4.0.0 installs cannot update in place. Uninstall the old app first: the uninstall removes local data on the phone. '
+                 f'Install the {version} APK fresh. Desktop packages install over the existing app to retain data.')
+    else:
+        intro = f'L4NTrak {version} for {", ".join(platforms)}. Install over the existing app to retain its data.'
     (output / 'release-notes.md').write_text(
-        f'L4NTrak {version} for {", ".join(platforms)}. Install over the existing app to retain its data.\n\n'
+        intro + '\n\n'
         + manifest['notes'] + '\n\n'
         + 'Includes ' + ', '.join(included) + '. '
         + "Source and downloads retain this repository's public visibility. "

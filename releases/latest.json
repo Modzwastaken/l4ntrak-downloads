@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "version": "5.1.2",
-  "published_at": "2027-01-02T02:24:40+00:00",
-  "notes": "L4NTrak 5.1.2 \"Night Run\" is a short polish round on 5.1.1 for Windows x64 and Linux Mint/Debian. Every feature, route, data structure, theme, offline asset, security header and test stays. No \"Unknown\" is shown as data: missing values read \"Not recorded\". Project overview shows Build spending as \"$0 recorded\" or \"Not recorded\", and Monthly build savings as \"Not set\" with a small Set a target link. The Garage vehicle card reads \"No work logged\" and \"No jobs validated yet\" when there are no jobs; the validated fraction shows only when jobs exist. Settings accent color is a small swatch beside the five color dots, with the active dot outlined. The phone Today hero is reframed so the whole car sits inside the card with margin at 390 px and the buttons sit on a calm dark part of the art. The sidebar nav fades at the top as well as the bottom, so no group label sits half cut. Kept from 5.1.1: vector Garage art and empty bay with no raster car, whole hero car inside the card in every theme, plain Recent changes labels with merged edits, real Garage receipt count, App health in Settings, clean Parts inventory empty state, sidebar bottom fade, phone chat clearance and the two-line Live hub Connection card. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Install over the existing app to keep your data. No Android APK is included because the private signing key is not available; Android 4.0.0 remains the newest mobile build.",
+  "published_at": "2027-01-02T02:51:26+00:00",
+  "notes": "L4NTrak 5.1.2 \"Night Run\" is a short polish round on 5.1.1 for Windows x64, Linux Mint/Debian and Android. Every feature, route, data structure, theme, offline asset, security header and test stays. No \"Unknown\" is shown as data: missing values read \"Not recorded\". Project overview shows Build spending as \"$0 recorded\" or \"Not recorded\", and Monthly build savings as \"Not set\" with a small Set a target link. The Garage vehicle card reads \"No work logged\" and \"No jobs validated yet\" when there are no jobs; the validated fraction shows only when jobs exist. Settings accent color is a small swatch beside the five color dots, with the active dot outlined. The phone Today hero is reframed so the whole car sits inside the card with margin at 390 px and the buttons sit on a calm dark part of the art. The sidebar nav fades at the top as well as the bottom, so no group label sits half cut. Kept from 5.1.1: vector Garage art and empty bay with no raster car, whole hero car inside the card in every theme, plain Recent changes labels with merged edits, real Garage receipt count, App health in Settings, clean Parts inventory empty state, sidebar bottom fade, phone chat clearance and the two-line Live hub Connection card. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Android 5.1.2 APK is included, signed with a new release key (alias lancer-release; certificate SHA-256 BA:28:B3:34:53:BC:1F:65:D1:69:A1:2C:CF:3F:CE:33:BA:1E:AC:09:22:DB:49:A4:C4:CA:CD:28:3D:E9:B8:F0). Android 4.0.0 installs cannot update in place: uninstall the old L4NTrak app first. The uninstall removes local data on the phone (projects, photos, receipts, local accounts and settings), so export a backup first if you need it. Then install the 5.1.2 APK fresh. Android permissions are unchanged from 4.0.0 (Internet, location, microphone, Bluetooth and install-packages for existing features). Install the Windows and Linux packages over the existing app to keep your data.",
   "assets": {
     "windows": {
       "path": "releases/5.1.2/L4NTrak_5.1.2_Windows_x64.zip",
@@ -45,6 +45,123 @@
           "path": "releases/5.1.2/L4NTrak_5.1.2_all.deb.part-000",
           "size": 2766922,
           "sha256": "e4cb2e4bf23d06da752393fa668355d91c50dab1e0da05e3f9dd06339b37a7f5"
+        }
+      ]
+    },
+    "android": {
+      "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk",
+      "size": 89927990,
+      "sha256": "b1fe4e8370013647c9e84be5c3acc8cafede44519b8d6f44f71e8e2eeab4a740",
+      "parts": [
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-000",
+          "size": 4194304,
+          "sha256": "e28f30f68bc89d00cc0305926638129787913a55e16ae1e509d036694f7daeaf"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-001",
+          "size": 4194304,
+          "sha256": "541b9025d4b654a2d4f34286c8c7c630887b8ab37620ac0edb2c4d544c52a1b6"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-002",
+          "size": 4194304,
+          "sha256": "5b5512d0433b582aeca862c1b3d4a369720d8ae0f60549d5c6e370e8b143520e"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-003",
+          "size": 4194304,
+          "sha256": "27a4a6bec36808ce8126ab2471885130629d9418661bd705ceaab803f91de8fd"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-004",
+          "size": 4194304,
+          "sha256": "ae8fabb4bc482109579d6f26d3b9f1738d0985a1af78191be1d9c08df602243c"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-005",
+          "size": 4194304,
+          "sha256": "e6b0fd97524fd18e94284303d058aaa2052da6c1a580fb1fe9057f1cb107d899"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-006",
+          "size": 4194304,
+          "sha256": "beb7dcab86f51d0b332a4575f7356bea6ba0f01e89a9003821ed18f3380fee0e"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-007",
+          "size": 4194304,
+          "sha256": "2317e658a14ebc394700d9cc8cff79b24c2f3899656eea24f89cccca1bfcc1bb"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-008",
+          "size": 4194304,
+          "sha256": "0dadbb5a727adcda4e9fa3513b5f5e8bbd0b0be6f85a54288ea343e9cd983a13"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-009",
+          "size": 4194304,
+          "sha256": "c29348d9e313be264d3381ccc3aad0187bc638e996830c23a86a9da0c20220a7"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-010",
+          "size": 4194304,
+          "sha256": "ad9def3c16b21553b45f569dd060745144074df50960dd93259e8da5c1ce7443"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-011",
+          "size": 4194304,
+          "sha256": "976ab3c209eb18f39298561d1e5a674d7e40e0e793f4bc0844e27a829db9df37"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-012",
+          "size": 4194304,
+          "sha256": "efb9f2225063ced8dfb915b1e93769b69ad20cc55d282f9fecc592c958b86b6f"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-013",
+          "size": 4194304,
+          "sha256": "2acf6c54923e0e56915a579b769bf12af213fdf62d2b09c234b7a0e1955a1166"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-014",
+          "size": 4194304,
+          "sha256": "cfc2fa9248ac0e9f99c2ca9caae519d8fe3adcfcecd8ba3424b4ca5482c48205"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-015",
+          "size": 4194304,
+          "sha256": "3ea4679c9ee888720a495e39bd04dfe56d1afbdb3f43cc317d34380967c37d46"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-016",
+          "size": 4194304,
+          "sha256": "cd2add970a0ed11b112b84935d78e817a3b322752781a83dab7bc6732bb30ec6"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-017",
+          "size": 4194304,
+          "sha256": "3b132aa3a05dce136e9f43679617076e9830617c070bf11234a8c7413c3ffd23"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-018",
+          "size": 4194304,
+          "sha256": "677c5806508d8d8b322a06a41df15b89e31e4357878464077bcae93a295eeff0"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-019",
+          "size": 4194304,
+          "sha256": "609b1a6c06d381ccf14fa71f5f3da6b1d72b58010b5fce671d9f00e24e25c953"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-020",
+          "size": 4194304,
+          "sha256": "3c85ac7dfa4789d729f659736f0ceb055ac56e6b8a3a0c66cd56ddfb470d4376"
+        },
+        {
+          "path": "releases/5.1.2/L4NTrak_5.1.2_Android.apk.part-021",
+          "size": 1847606,
+          "sha256": "e69048ff1daf435f111abe90afa1fa6a0ce545d2a8d00e90d4cad879ea5a9b24"
         }
       ]
     }
