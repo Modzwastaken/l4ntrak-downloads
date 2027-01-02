@@ -1,50 +1,50 @@
 {
   "schema": 1,
-  "version": "5.1.0",
-  "published_at": "2027-01-02T01:59:46+00:00",
-  "notes": "L4NTrak 5.1.0 \"Night Run\" is a de-templating pass for Windows x64 and Linux Mint/Debian. Every feature, route, data structure, theme, offline asset and security header stays. Plain page headings replace slogan headlines and amber eyebrow labels; the About this page pill is removed. Today shows one rounded dark image card with a vector 2003-era rally sedan (boxy four-door roofline, trunk wing, round fog lights, multi-spoke wheels) in the Night Run palette; light, AMOLED and high-contrast use the same card with a readable scrim. Project overview drops the hero repeat. The top bar keeps Search (Ctrl K) and + Add; device state lives only in Devices & sync and Live hub and one save status sits in the sidebar footer. The sidebar is one fixed plain list with Today first, the project switcher at top and save plus Quit at bottom. Tighter desk-tool panels, rows and tables replace pill chips and giant numbers. Maps uses the full width with one compact toolbar, a cameras drawer and one GPS status line. Live hub has a compact player row with the friendly unavailable message kept, and a compact Connection card. Photos empty state uses vector Night Run art. Copy is short and practical, with no exclamation marks. Phone fixes kept: New conversation stays inside its button and the last Settings item clears the bottom bar. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Install over the existing app to keep your data. No Android APK is included in 5.1.0 because the private signing key is not available; Android 4.0.0 remains the newest mobile build.",
+  "version": "5.1.1",
+  "published_at": "2027-01-02T02:15:49+00:00",
+  "notes": "L4NTrak 5.1.1 \"Night Run\" fixes the follow-up review items for Windows x64 and Linux Mint/Debian. Every feature, route, data structure, theme, offline asset, security header and test stays. Garage cards now use vector Night Run art: the 2003-era rally sedan in a garage bay for the vehicle card and an empty bay outline for Add a vehicle; no raster car is shown anywhere, and the old WebP files stay on disk only. The Today hero sedan sits fully inside the card with space around the wing and tail lights on desktop and at 390 px in dark, light, AMOLED and high contrast. Project overview shows plain Recent changes labels (App updated to 5.1.1, Garage preferences changed), stacks detail under each label and merges repeated edits with the changed fields. The Garage stat row uses vehicles, build jobs and work receipts instead of a slogan. App health moved from page headers into Settings. Parts inventory shows the empty card alone, with no table header or frame, until records exist. The sidebar nav has bottom padding and a fade above the save/quit footer. Phone Workshop chat clears the bottom navigation. The Live hub Connection card keeps two short lines and moves setup text into the Connection setup expander. Security: no new network calls, CSP and headers unchanged, no tokens in the repo or bundles, no secrets in logs. Install over the existing app to keep your data. No Android APK is included in 5.1.1 because the private signing key is not available; Android 4.0.0 remains the newest mobile build.",
   "assets": {
     "windows": {
-      "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip",
-      "size": 18491158,
-      "sha256": "09c8368bcde77d24529078a04803aeeaa28adfe2fc9a8b6302bc8f7b817ab538",
+      "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip",
+      "size": 18493049,
+      "sha256": "72d9b7c77824a3af83729c022d71e2276af985690c53a8d9f950111675bf6d66",
       "parts": [
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip.part-000",
+          "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip.part-000",
           "size": 4194304,
-          "sha256": "b169f70d8d1f6f480e8cd9cd2a6ebb5d51a2723d241d6d8d93745cda7ac74029"
+          "sha256": "28193e3e7a32dd3a441b5e0d068fd1506bc1cecbc8a33bd2ba88055c56211cd6"
         },
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip.part-001",
+          "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip.part-001",
           "size": 4194304,
-          "sha256": "28e25977457f348802961a98aa00805d9c3773b741852d35c3641a8a36c902fa"
+          "sha256": "a6bd116f0aa9dcbc89af1ad9d30f7365b2191afef6ad9d82cfc0fe1dfb097164"
         },
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip.part-002",
+          "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip.part-002",
           "size": 4194304,
-          "sha256": "8407785c722614a9fd021ba8c9c50c1afa3fab27ac1960786eefa818b3f6ed9b"
+          "sha256": "b54b39d545685819312665cd730162697f9c8ecc0b93f0a5e5fe9286be2cb283"
         },
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip.part-003",
+          "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip.part-003",
           "size": 4194304,
-          "sha256": "b1a5f2d46866e51fa4d3ead763b47738f0eac7864cb019760ca9a88b3992fc61"
+          "sha256": "020a31592f313cb863326140e3e524ae47174fb215a037803b7bfb371dfc9b03"
         },
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_Windows_x64.zip.part-004",
-          "size": 1713942,
-          "sha256": "2d283914e3b3ed4c3d15ef2d530ec9c3896d45154adb9c601abd9745d46d42fc"
+          "path": "releases/5.1.1/L4NTrak_5.1.1_Windows_x64.zip.part-004",
+          "size": 1715833,
+          "sha256": "df1ed77e4f6c02a952e2b171f5a47dba6904f49f7f27dbaf88969061c233ef9d"
         }
       ]
     },
     "linux": {
-      "path": "releases/5.1.0/L4NTrak_5.1.0_all.deb",
-      "size": 2765002,
-      "sha256": "63b73cb313038126eda1f083eea8806f16bfa136f2c38df140c7a85ab05a5bb5",
+      "path": "releases/5.1.1/L4NTrak_5.1.1_all.deb",
+      "size": 2766674,
+      "sha256": "7f6fef7275fd1eca82c07d8ac26e167b84758e73b4c4337fd45b8cdf45a67bf8",
       "parts": [
         {
-          "path": "releases/5.1.0/L4NTrak_5.1.0_all.deb.part-000",
-          "size": 2765002,
-          "sha256": "63b73cb313038126eda1f083eea8806f16bfa136f2c38df140c7a85ab05a5bb5"
+          "path": "releases/5.1.1/L4NTrak_5.1.1_all.deb.part-000",
+          "size": 2766674,
+          "sha256": "7f6fef7275fd1eca82c07d8ac26e167b84758e73b4c4337fd45b8cdf45a67bf8"
         }
       ]
     }
